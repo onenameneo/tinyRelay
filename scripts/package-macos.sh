@@ -33,7 +33,7 @@ if [[ $actual_version != "$version" ]]; then
   exit 1
 fi
 executable=$(plutil -extract CFBundleExecutable raw -o - "$plist")
-lipo -verify_arch arm64 "$app/Contents/MacOS/$executable"
+lipo "$app/Contents/MacOS/$executable" -verify_arch arm64
 codesign --verify --deep --strict "$app"
 
 mkdir -p target/release-assets
