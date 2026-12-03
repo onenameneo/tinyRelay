@@ -1,0 +1,22 @@
+[package]
+name = "relay-collector-windows"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+relay-core = { path = "../relay-core" }
+serde.workspace = true
+tokio-util.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+tokio.workspace = true
+windows = { version = "0.58", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "UI_Notifications",
+    "UI_Notifications_Management",
+    "ApplicationModel",
+] }

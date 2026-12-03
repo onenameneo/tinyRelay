@@ -1,0 +1,17 @@
+[package]
+name = "relay-collector-linux"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+relay-core = { path = "../relay-core" }
+serde.workspace = true
+tokio-util.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+futures-util = "0.3"
+tokio.workspace = true
+zbus = "5"

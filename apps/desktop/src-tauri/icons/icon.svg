@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgGrad" x1="140" y1="100" x2="884" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="48%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#2E1065"/>
+    </linearGradient>
+
+    <radialGradient id="topGlow" cx="320" cy="220" r="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#6366F1" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#312E81" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="rimGrad" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.36"/>
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.25"/>
+    </linearGradient>
+
+    <linearGradient id="cardBackGrad" x1="250" y1="380" x2="640" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#C7D2FE" stop-opacity="0.10"/>
+    </linearGradient>
+
+    <linearGradient id="cardFrontGrad" x1="230" y1="340" x2="660" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#E0E7FF" stop-opacity="0.92"/>
+    </linearGradient>
+
+    <linearGradient id="arrowGrad" x1="540" y1="484" x2="778" y2="246" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+
+    <radialGradient id="pingGlow" cx="748" cy="276" r="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#60A5FA" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="tileShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#0F172A" flood-opacity="0.28"/>
+    </filter>
+
+    <filter id="cardShadow" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#1E1B4B" flood-opacity="0.30"/>
+    </filter>
+
+    <filter id="arrowShadow" x="-20%" y="-20%" width="145%" height="145%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1E1B4B" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <!-- macOS App Tile (Apple HIG ~10% inset) -->
+  <g filter="url(#tileShadow)">
+    <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bgGrad)"/>
+    <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#topGlow)"/>
+    <rect x="102" y="102" width="820" height="820" rx="184" fill="none" stroke="url(#rimGrad)" stroke-width="4"/>
+  </g>
+
+  <!-- Subtle signal halo around top-right launch zone -->
+  <circle cx="748" cy="276" r="150" fill="url(#pingGlow)"/>
+
+  <!-- Frosted back notification layer for glass depth -->
+  <rect x="278" y="408" width="428" height="332" rx="68" fill="url(#cardBackGrad)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="3"/>
+
+  <!-- Main notification card -->
+  <g filter="url(#cardShadow)">
+    <rect x="232" y="362" width="432" height="336" rx="68" fill="url(#cardFrontGrad)"/>
+    <!-- Notification indicator dot + title & body bars -->
+    <circle cx="326" cy="466" r="24" fill="#4F46E5"/>
+    <rect x="374" y="446" width="184" height="40" rx="20" fill="#312E81" fill-opacity="0.86"/>
+    <rect x="302" y="534" width="290" height="30" rx="15" fill="#6366F1" fill-opacity="0.34"/>
+    <rect x="302" y="590" width="212" height="30" rx="15" fill="#6366F1" fill-opacity="0.22"/>
+  </g>
+
+  <!-- Outgoing relay badge breaking out of top-right corner -->
+  <g filter="url(#arrowShadow)">
+    <!-- Circular launch badge anchoring the breakout -->
+    <circle cx="676" cy="348" r="118" fill="#1E3A8A" fill-opacity="0.38"/>
+    <circle cx="676" cy="348" r="102" fill="#2563EB" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="5"/>
+    <!-- Crisp diagonal outgoing arrow -->
+    <path d="M626 398 L720 304 M646 302 L724 302 L724 380"
+          fill="none"
+          stroke="url(#arrowGrad)"
+          stroke-width="34"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+  </g>
+</svg>

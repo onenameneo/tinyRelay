@@ -1,0 +1,32 @@
+# Build & dependencies
+/target/
+node_modules/
+dist/
+.pnpm-store/
+
+# IDE & OS
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local runtime state / secrets / DBs
+*.db
+*.sqlite
+*.sqlite3
+*.env
+.env.*
+!.env.example
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/
+
+# Docs & agent development artifacts
+docs/
+openspec/
+AGENTS.md
+CLAUDE.md
+.claude/
+.codex/
+.cursor/
+.codegraph/

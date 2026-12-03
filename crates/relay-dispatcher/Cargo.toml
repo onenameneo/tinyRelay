@@ -1,0 +1,19 @@
+[package]
+name = "relay-dispatcher"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono.workspace = true
+rand.workspace = true
+relay-core = { path = "../relay-core" }
+relay-providers = { path = "../relay-providers" }
+relay-storage = { path = "../relay-storage" }
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+wiremock.workspace = true

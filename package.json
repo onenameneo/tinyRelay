@@ -1,0 +1,11 @@
+{
+  "name": "tiny-relay-monorepo",
+  "private": true,
+  "scripts": {
+    "dev:desktop": "pnpm --filter @relay/desktop dev",
+    "build:desktop": "pnpm --filter @relay/desktop build",
+    "test:desktop": "pnpm --filter @relay/desktop test",
+    "tauri:dev": "pnpm --filter @relay/desktop tauri:dev",
+    "tauri:build": "pnpm --filter @relay/desktop tauri:build"
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "app_id": "com.example.agent",
+    "app_name": "Coding Agent",
+    "title": "构建任务完成 🚀",
+    "subtitle": "tinyRelay",
+    "body": "12 tests passed\n0 errors"
+  },
+  {
+    "app_id": "com.example.mail",
+    "app_name": "Example Mail",
+    "title": "验证码：123456 \"注意安全\"",
+    "subtitle": null,
+    "body": "Your OTP code is 123456. Bearer sk-test-token-placeholder"
+  },
+  {
+    "app_id": "dev.relay.desktop",
+    "app_name": "Relay",
+    "title": "Self notification loop test",
+    "subtitle": null,
+    "body": "Must be ignored by loop guard"
+  }
+]
