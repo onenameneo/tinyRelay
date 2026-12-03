@@ -1,3 +1,4 @@
+import { version } from "../../package.json";
 import type {
   AppSettings,
   ChannelSaveInput,
@@ -77,7 +78,7 @@ async function mockIpc<T>(cmd: string, args: Record<string, unknown> = {}): Prom
         session_only_mode: false,
         collector_health: {
           platform: "macos",
-          collector_version: "0.1.0",
+          collector_version: version,
           status: "permission_denied",
           os_version: "macOS (preview)",
           desktop_env: "Aqua",

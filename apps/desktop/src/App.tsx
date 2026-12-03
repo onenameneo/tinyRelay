@@ -15,6 +15,7 @@ import {
   Webhook,
 } from "lucide-react";
 import { Toaster, toast } from "sonner";
+import { version } from "../package.json";
 import { AppsPage } from "./components/pages/AppsPage";
 import { ChannelsPage } from "./components/pages/ChannelsPage";
 import { HistoryPage } from "./components/pages/HistoryPage";
@@ -273,7 +274,7 @@ function RelayShell() {
           </div>
 
           <div className="flex items-center justify-between px-1">
-            <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500">v0.1.0</span>
+            <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500">v{version}</span>
             <div className="flex items-center gap-0.5">
               <Button
                 variant="ghost"

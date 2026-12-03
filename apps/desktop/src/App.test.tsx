@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { version } from "../package.json";
 import App from "./App";
 
 describe("Relay Desktop UI (zh-CN + en-US)", () => {
@@ -10,6 +11,7 @@ describe("Relay Desktop UI (zh-CN + en-US)", () => {
     await waitFor(() => {
       expect(screen.getByText("运行概览")).toBeInTheDocument();
       expect(screen.getByText("启用前检查清单")).toBeInTheDocument();
+      expect(screen.getByText(`v${version}`)).toBeInTheDocument();
     });
 
     // Navigate to Apps (应用白名单) and allow Coding Agent via Radix Switch

@@ -24,9 +24,13 @@
 
 ## 快速开始
 
-目前没有预编译安装包。下面以 **macOS** 为例，从源码构建桌面 App，再转发一条测试通知。
+下面以 **macOS** 为例，启动桌面 App 并转发一条测试通知。
 
-### 1. 构建并启动
+### 1. 安装并启动
+
+在 [GitHub Releases](https://github.com/onenameneo/tinyRelay/releases) 有构建包时，Apple Silicon 用户可下载 `TinyRelay-v版本号-macos-arm64.zip`。核对同版的 SHA-256 校验文件后，解压并将 `TinyRelay.app` 移到「应用程序」。如果 macOS 提示无法验证开发者，且你确认来源可信，可按 [Apple 的说明](https://support.apple.com/zh-cn/102445) 在「系统设置 → 隐私与安全性」为这个 App 选择「仍要打开」。不要关闭系统保护，也不要忽略恶意软件或文件损坏警告。
+
+也可以从源码构建：
 
 先安装 Git、Rust stable、Node.js 22+ 和 pnpm。macOS 需要 Xcode Command Line Tools（若尚未安装，运行 `xcode-select --install`）。
 
@@ -79,3 +83,10 @@ cargo run -p relay-cli -- doctor  # 诊断，不输出通知正文或凭据
 ```
 
 桌面界面在 `apps/desktop/`，诊断 CLI 在 `apps/cli/`，采集、规则、存储和投递等 Rust 模块在 `crates/`。构建与测试进度见 [GitHub Actions](https://github.com/onenameneo/tinyRelay/actions)。
+
+## 版本与构建
+
+- **升级版本**：按 `主版本.次版本.修订号` 更新 `apps/desktop/package.json` 的 `version` 和根 `Cargo.toml` 的 `[workspace.package].version`。运行 `cargo update --workspace` 刷新 `Cargo.lock`，一起提交。桌面界面和 `.app` 都从桌面包读取版本号。
+- **本地打包**：在 Apple Silicon Mac 上执行 `pnpm install --frozen-lockfile` 和 `pnpm package:macos`。在 `target/release-assets/` 获得带版本号的 `.zip` 和对应的 `.zip.sha256`。在该目录运行 `shasum -a 256 -c *.zip.sha256` 可验证完整性。
+- **GitHub 构建**：可以先从 Actions 手动运行 **Build macOS package** 验证；准备发版时，对已推送且版本一致的提交打标签并推送，例如 `git tag -a v0.1.0 -m 'TinyRelay v0.1.0'`、`git push origin v0.1.0`。标签和两个清单的版本不一致时，构建会停止。
+- **发布**：检查 Actions 的 ZIP 和校验文件后，再手动附到对应标签的 GitHub Release，写明变更和已知限制。ZIP 内的 App 使用 ad-hoc（临时）签名，不需要 Apple 开发者账户或 GitHub Secrets；它没有 Developer ID 签名或 Apple 公证，适合作为预览包。当前流程不生成 Intel Mac、Windows 或 Linux 安装包。
